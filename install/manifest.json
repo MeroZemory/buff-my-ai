@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "version": "0.1.0-dev",
+  "requires": {
+    "instructions": "UTF-8",
+    "installer": "Python 3.10+ (optional)",
+    "checks/batch.py": "Python 3.10+ (optional)"
+  },
+  "files": [
+    {
+      "path": "bundle/ENTRY.md",
+      "size": 1117,
+      "sha256": "e040420775043d23dacd63e3c2035fa18ea756421a3b3b4d9fd0ff5cc4da395a"
+    },
+    {
+      "path": "bundle/checks/FORMAT.md",
+      "size": 5591,
+      "sha256": "5c4889f440029276ff590e8bc6b8be52c0483d01fe641521888a36aad63da0c3"
+    },
+    {
+      "path": "bundle/checks/batch.py",
+      "size": 11966,
+      "sha256": "0bc58d5e018b3c87631c0b840d799e12ec212b0b3843e1f070462caf59915c58"
+    },
+    {
+      "path": "bundle/workflows/choose.md",
+      "size": 2038,
+      "sha256": "6d522d6ceed49fa6e42c26a435cb3b08b3d65e4c0091dd1b21ed5ac87dae56ff"
+    },
+    {
+      "path": "bundle/workflows/resume.md",
+      "size": 3821,
+      "sha256": "4fa53c479a4e4dffb0b52861ca21be742de6b3685d434b337754966d7a3eb603"
+    },
+    {
+      "path": "bundle/workflows/verify.md",
+      "size": 3457,
+      "sha256": "61a80d18a6e884a6134f9dcbbda8cc1df229f51268b3b47fe9b67a902d0ba02d"
+    },
+    {
+      "path": "bundle/workflows/write.md",
+      "size": 1657,
+      "sha256": "40c4be6616dbf6f66e4f4157047ff96b5d00cdddc479dba0fec4ab030b840eb2"
+    }
+  ]
+}

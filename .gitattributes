@@ -1,0 +1,4 @@
+/bundle/** text eol=lf
+/install/** text eol=lf
+/chat/** text eol=lf
+/examples/handoff/** text eol=lf

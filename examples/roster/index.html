@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saturday shift · Garden club</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #173d31; background: #f2f0e7; font: 16px/1.55 system-ui,sans-serif }
+main { max-width: 640px; margin: auto; padding: clamp(18px,5vw,44px) 18px }
+header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #a8b5a9; padding:0 0 16px }
+header b { letter-spacing:.09em; font-size:13px }
+a { color:inherit }
+h1 { font: 500 clamp(36px,8vw,58px)/1.05 Georgia,serif; margin:30px 0 12px }
+p { margin: 8px 0 }
+section { background:#fffef9; border:1px solid #d1d9ce; border-radius:16px; padding:24px; margin:22px 0 18px }
+h2 { font-size:14px; margin:0; font-weight:600 }
+#people { font: 500 32px/1.3 Georgia,serif }
+footer { display:flex; flex-wrap:wrap; gap:8px }
+button { font: inherit; font-weight:600; padding:10px 14px; border-radius:10px; color:#173d31; background:transparent; border:1px solid #678274; cursor:pointer }
+button:focus-visible,button:hover { outline:3px solid #cc9b37; outline-offset:2px }
+#save { background:#155943; color:white }
+#status { min-height:3em; font-size:14px; margin-top:18px }
+</style>
+<main>
+<header><b>GARDEN CLUB</b><a id="reset" href="">Reset</a></header>
+<h1>Saturday shift</h1>
+<p>Choose a pair for the morning shift. A new suggestion may arrive while you decide.</p>
+<section>
+<h2 id="name"></h2>
+<p id="people"></p>
+<p id="why"></p>
+<button id="pick">Choose this pair</button>
+</section>
+<footer>
+<button id="late">Receive next suggestion</button>
+<button id="save">Save selection</button>
+<button id="change">Change availability</button>
+</footer>
+<p id="status" role="status">No pair selected.</p>
+</main>
+<script>
+const suggestions = [
+  {id: "A", people: ["Emi", "Bo"], why: "Emi brings tools. Bo knows the beds."},
+  {id: "B", people: ["Lou", "Ash"], why: "Lou has the keys. Ash leads tours."}
+];
+const get = id => document.getElementById(id);
+let latest = suggestions[0], selected = null, revision = 1;
+function show() {
+  get("name").textContent = "Suggestion " + latest.id;
+  get("people").textContent = latest.people.join(" + ");
+  get("why").textContent = latest.why;
+}
+get("pick").onclick = () => {
+  selected = {...latest, revision};
+  get("status").textContent = "Selected " + selected.id + " · " + selected.people.join(" + ");
+};
+get("late").onclick = () => {
+  latest = latest === suggestions[0] ? suggestions[1] : suggestions[0];
+  show();
+};
+get("change").onclick = () => {
+  revision++;
+  selected = null;
+  latest = {id: "C", people: ["Bo", "Ash"], why: "Bo knows the beds. Ash leads tours."};
+  get("late").disabled = true;
+  get("status").textContent = "Availability changed. Choose again.";
+  show();
+};
+get("save").onclick = () => {
+  if (!selected || selected.revision !== revision) {
+    get("status").textContent = "Choose an available pair first.";
+    return;
+  }
+  const record = {...selected, why: latest.why};
+  const blob = new Blob([JSON.stringify(record, null, 2)], {type:"application/json"});
+  const link = document.createElement("a");
+  link.download = "shift.json";
+  link.href = URL.createObjectURL(blob);
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+show();
+</script>
+</html>

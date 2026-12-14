@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #202b29; background: #f2f4ef; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1040px; margin: 0 auto; padding: 44px 32px 80px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #b8c4bb; padding-bottom: 20px; }
+.brand { font-weight: 700; letter-spacing: -.02em; }
+.lang { font: inherit; color: #294e42; background: transparent; border: 1px solid #81998d; border-radius: 5px; padding: 10px 14px; cursor: pointer; min-height: 44px; }
+.heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 64px 0 28px; }
+h1 { overflow-wrap: anywhere; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.08; letter-spacing: -.045em; margin: 0 0 12px; }
+p { margin: 0; line-height: 1.55; color: #50615a; }
+.download { border: 0; border-radius: 5px; background: #214f3c; color: white; padding: 14px 20px; min-height: 48px; font: inherit; font-weight: 650; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; }
+button:hover { filter: brightness(.93); } button:focus-visible { outline: 3px solid #c87630; outline-offset: 3px; }
+.table { background: #fff; border: 1px solid #cbd4cd; border-radius: 8px; overflow: hidden; }
+.table-head, .order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 20px; padding: 20px 24px; }
+.table-head span { overflow-wrap: anywhere; }
+.table-head { color: #52645b; background: #edf1ec; font-size: .875rem; font-weight: 650; padding-top: 12px; padding-bottom: 12px; }
+.order + .order { border-top: 1px solid #e0e6e1; }
+.number { overflow-wrap: anywhere; font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.amount { overflow-wrap: anywhere; text-align: right; font-variant-numeric: tabular-nums; }
+.table-head span:last-child { text-align: right; }
+.note { margin-top: 18px; font-size: .875rem; }
+@media (max-width: 600px) { main { padding: 24px 20px 56px; } .heading { margin-top: 48px; align-items: stretch; flex-direction: column; } .download { align-self: flex-start; } .table-head, .order { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand" data-en="Order desk" data-ko="주문 관리">Order desk</div><button class="lang" id="language" type="button" aria-label="한국어로 변경">한국어</button></div>
+  <div class="heading"><div><h1 data-en="Orders" data-ko="주문 내역">Orders</h1><p data-en="Two sample orders" data-ko="가상 주문 2건">Two sample orders</p></div><button class="download" id="download" type="button" data-en="Download CSV" data-ko="CSV 내려받기">Download CSV</button></div>
+  <div class="table" role="table" aria-label="Orders" id="orders">
+    <div class="table-head" role="row"><span role="columnheader" data-en="Order number" data-ko="주문 번호">Order number</span><span role="columnheader" data-en="Amount" data-ko="금액">Amount</span></div>
+    <div class="order" role="row" data-key="r1"><span class="number" role="cell">0042</span><span class="amount" role="cell">1,500</span></div>
+    <div class="order" role="row" data-key="r2"><span class="number" role="cell">1203</span><span class="amount" role="cell">2,700</span></div>
+  </div>
+  <p class="note" data-en="Sample data · Amounts are in won" data-ko="가상 데이터 · 금액 단위: 원">Sample data · Amounts are in won</p>
+</main>
+<script>
+const orders = [
+  { key: 'r1', number: '0042', amount: 1500 },
+  { key: 'r2', number: '1203', amount: 2700 }
+];
+
+document.querySelector('#download').addEventListener('click', () => {
+  const rows = orders.map(order => [order.key, Number(order.number), order.amount].join(','));
+  const csv = ['key,number,amount', ...rows].join('\r\n') + '\r\n';
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'orders.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+document.querySelector('#language').addEventListener('click', event => {
+  const korean = document.documentElement.lang === 'en';
+  document.documentElement.lang = korean ? 'ko' : 'en';
+  document.querySelectorAll('[data-en]').forEach(element => { element.textContent = element.dataset[korean ? 'ko' : 'en']; });
+  event.currentTarget.textContent = korean ? 'English' : '한국어';
+  event.currentTarget.setAttribute('aria-label', korean ? 'Switch to English' : '한국어로 변경');
+  document.querySelector('#orders').setAttribute('aria-label', korean ? '주문 내역' : 'Orders');
+  document.title = korean ? '주문 내역' : 'Orders';
+});
+</script>
+</body>
+</html>

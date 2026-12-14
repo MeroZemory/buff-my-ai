@@ -1,0 +1,5 @@
+[
+  {"id": "kickoff", "path": "01-kickoff.txt"},
+  {"id": "vote", "path": "02-vote.txt"},
+  {"id": "mail", "path": "03-mail.txt"}
+]
